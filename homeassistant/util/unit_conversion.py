@@ -132,8 +132,6 @@ class BaseUnitConverter:
     @classmethod
     def get_convertible_units(cls, unit: str | None) -> set[str | None]:
         """Return the units the given unit can be converted to."""
-        if not cls.is_valid_unit(unit):
-            return set()
         return cls.VALID_UNITS
 
     @classmethod
