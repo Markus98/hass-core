@@ -120,6 +120,23 @@ class BaseUnitConverter:
     _UNIT_INVERSES: set[str] = set()
 
     @classmethod
+    def is_valid_unit(cls, unit: str | None) -> bool:
+        """Return True if the unit is supported by the converter."""
+        return unit in cls.VALID_UNITS
+
+    @classmethod
+    def can_convert(cls, from_unit: str | None, to_unit: str | None) -> bool:
+        """Return True if it's possible to convert from from_unit to to_unit."""
+        return cls.is_valid_unit(from_unit) and cls.is_valid_unit(to_unit)
+
+    @classmethod
+    def get_convertible_units(cls, unit: str | None) -> set[str | None]:
+        """Return the units the given unit can be converted to."""
+        if not cls.is_valid_unit(unit):
+            return set()
+        return cls.VALID_UNITS
+
+    @classmethod
     def convert(cls, value: float, from_unit: str | None, to_unit: str | None) -> float:
         """Convert one unit of measurement to another."""
         return cls.converter_factory(from_unit, to_unit)(value)
@@ -189,6 +206,73 @@ class BaseUnitConverter:
     def _are_unit_inverses(cls, from_unit: str | None, to_unit: str | None) -> bool:
         """Return true if one unit is an inverse but not the other."""
         return (from_unit in cls._UNIT_INVERSES) != (to_unit in cls._UNIT_INVERSES)
+
+
+class BasePriceConverter(BaseUnitConverter):
+    """Convert a price between units of the quantity it is per.
+
+    The unit is `<currency>/<unit>`. The currency is free text and is never
+    converted, so the valid units are not a finite set.
+    """
+
+    VALID_UNITS: set[str | None] = set()
+    _DENOMINATOR_CONVERTER: type[BaseUnitConverter]
+
+    @classmethod
+    @override
+    def is_valid_unit(cls, unit: str | None) -> bool:
+        """Return True if the unit is supported by the converter."""
+        if not isinstance(unit, str):
+            return False
+        currency, _, denominator = unit.partition("/")
+        return bool(currency) and cls._DENOMINATOR_CONVERTER.is_valid_unit(denominator)
+
+    @classmethod
+    @override
+    def can_convert(cls, from_unit: str | None, to_unit: str | None) -> bool:
+        """Return True if it's possible to convert from from_unit to to_unit."""
+        if not cls.is_valid_unit(from_unit) or not cls.is_valid_unit(to_unit):
+            return False
+        return _price_currency(from_unit) == _price_currency(to_unit)
+
+    @classmethod
+    @override
+    def get_convertible_units(cls, unit: str | None) -> set[str | None]:
+        """Return the units the given unit can be converted to."""
+        if not cls.is_valid_unit(unit):
+            return set()
+        currency = _price_currency(unit)
+        return {
+            f"{currency}/{denominator}"
+            for denominator in cls._DENOMINATOR_CONVERTER.VALID_UNITS
+        }
+
+    @classmethod
+    @override
+    def _get_from_to_ratio(
+        cls, from_unit: str | None, to_unit: str | None
+    ) -> tuple[float, float]:
+        """Get unit ratio between units of measurement."""
+        for unit in (from_unit, to_unit):
+            if not cls.is_valid_unit(unit):
+                raise HomeAssistantError(
+                    UNIT_NOT_RECOGNIZED_TEMPLATE.format(unit, cls.UNIT_CLASS)
+                )
+        if not cls.can_convert(from_unit, to_unit):
+            raise HomeAssistantError(
+                f"{from_unit} can not be converted to {to_unit}, "
+                "the currencies are different"
+            )
+        # A price per larger unit is larger, so the denominator's ratios swap
+        from_ratio, to_ratio = cls._DENOMINATOR_CONVERTER._get_from_to_ratio(  # noqa: SLF001
+            str(from_unit).partition("/")[2], str(to_unit).partition("/")[2]
+        )
+        return to_ratio, from_ratio
+
+
+def _price_currency(unit: str | None) -> str:
+    """Return the currency part of a price unit."""
+    return str(unit).partition("/")[0]
 
 
 class ApparentPowerConverter(BaseUnitConverter):
@@ -417,6 +501,13 @@ class EnergyConverter(BaseUnitConverter):
         UnitOfEnergy.THERM: _WH_TO_THERM_US * 1e3,
     }
     VALID_UNITS = set(UnitOfEnergy)
+
+
+class EnergyPriceConverter(BasePriceConverter):
+    """Utility to convert energy price values."""
+
+    UNIT_CLASS = "energy_price"
+    _DENOMINATOR_CONVERTER = EnergyConverter
 
 
 class EnergyDistanceConverter(BaseUnitConverter):

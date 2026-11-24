@@ -37,6 +37,7 @@ from homeassistant.util import unit_conversion
 from homeassistant.util.unit_conversion import (
     ApparentPowerConverter,
     AreaConverter,
+    BasePriceConverter,
     BaseUnitConverter,
     BloodGlucoseConcentrationConverter,
     CarbonMonoxideConcentrationConverter,
@@ -1267,6 +1268,8 @@ _CONVERTED_VALUE: dict[
         if inspect.isclass(obj)
         and issubclass(obj, BaseUnitConverter)
         and obj != BaseUnitConverter
+        # Price converters do not have a finite set of units
+        and not issubclass(obj, BasePriceConverter)
     ],
 )
 def test_all_converters(converter: type[BaseUnitConverter]) -> None:
