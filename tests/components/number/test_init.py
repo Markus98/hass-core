@@ -1098,7 +1098,10 @@ def test_device_class_units(hass: HomeAssistant) -> None:
     # - Device classes enumerated in NON_NUMERIC_DEVICE_CLASSES
     assert set(NUMBER_DEVICE_CLASS_UNITS) == set(
         NumberDeviceClass
-    ) - NON_NUMERIC_DEVICE_CLASSES - {NumberDeviceClass.MONETARY}
+    ) - NON_NUMERIC_DEVICE_CLASSES - {
+        NumberDeviceClass.ENERGY_PRICE,
+        NumberDeviceClass.MONETARY,
+    }
 
 
 @pytest.mark.parametrize(

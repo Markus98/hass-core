@@ -29,6 +29,7 @@ def async_setup(hass: HomeAssistant) -> None:
     {
         probatio.Required("type"): "sensor/device_class_convertible_units",
         probatio.Required("device_class"): str,
+        probatio.Optional("unit"): str,
     }
 )
 def ws_device_class_units(
@@ -40,6 +41,12 @@ def ws_device_class_units(
     if device_class in UNIT_CONVERTERS and device_class in DEVICE_CLASS_UNITS:
         convertible_units = sorted(
             DEVICE_CLASS_UNITS[device_class],
+            key=lambda s: str.casefold(str(s)),
+        )
+    elif device_class in UNIT_CONVERTERS:
+        # The convertible units depend on the unit of the entity
+        convertible_units = sorted(
+            UNIT_CONVERTERS[device_class].get_convertible_units(msg.get("unit")),
             key=lambda s: str.casefold(str(s)),
         )
     connection.send_result(msg["id"], {"units": convertible_units})

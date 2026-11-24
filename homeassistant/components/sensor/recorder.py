@@ -304,7 +304,7 @@ def _get_unit_class(
     if (
         device_class
         and (conv := UNIT_CONVERTERS.get(device_class))
-        and unit in conv.VALID_UNITS
+        and conv.is_valid_unit(unit)
     ):
         return conv.UNIT_CLASS
     if conv := statistics.STATISTIC_UNIT_TO_UNIT_CONVERTER.get(unit):
@@ -358,8 +358,7 @@ def _normalize_states(
         if (
             (new_unit_class := _get_unit_class(device_class, state_unit)) != unit_class
             and (new_converter := _get_unit_converter(new_unit_class))
-            and state_unit in new_converter.VALID_UNITS
-            and statistics_unit in new_converter.VALID_UNITS
+            and new_converter.can_convert(state_unit, statistics_unit)
         ):
             # The new unit class supports conversion between the units in metadata
             # and the unit in the state, so we can use the new unit class
@@ -403,12 +402,13 @@ def _normalize_states(
     valid_fstates: list[tuple[float, State]] = []
     convert: Callable[[float | None], float | None] | None = None
     last_unit: str | Undefined | None = Undefined
-    valid_units = converter.VALID_UNITS
 
     for fstate, state in fstates:
         state_unit = state.attributes.get(EntityStateAttribute.UNIT_OF_MEASUREMENT)
         # Exclude states with unsupported unit from statistics
-        if state_unit not in valid_units:
+        if not _is_hashable(state_unit) or not converter.can_convert(
+            state_unit, statistics_unit
+        ):
             if WARN_UNSUPPORTED_UNIT not in hass.data:
                 hass.data[WARN_UNSUPPORTED_UNIT] = set()
             if entity_id not in hass.data[WARN_UNSUPPORTED_UNIT]:
@@ -959,6 +959,17 @@ def _update_issues(
 
             metadata_unit = metadata[1]["unit_of_measurement"]
             converter = statistics.STATISTIC_UNIT_TO_UNIT_CONVERTER.get(metadata_unit)
+            if (
+                not converter
+                and (
+                    class_converter := statistics.UNIT_CLASS_TO_UNIT_CONVERTER.get(
+                        metadata[1]["unit_class"] or state_unit_class
+                    )
+                )
+                and class_converter.is_valid_unit(metadata_unit)
+            ):
+                # Units which are not a finite set can't be found by the unit alone
+                converter = class_converter
             if not converter:
                 equivalent_units_for_entity = _collect_equivalent_units_for_entity(
                     custom_units_for_entities.get(entity_id)
@@ -985,10 +996,14 @@ def _update_issues(
                         },
                     )
             elif numeric and (
-                not _is_hashable(state_unit) or state_unit not in converter.VALID_UNITS
+                not _is_hashable(state_unit)
+                or not converter.can_convert(state_unit, metadata_unit)
             ):
                 # The state unit can't be converted to the unit in metadata
-                valid_units = (unit or "<None>" for unit in converter.VALID_UNITS)
+                valid_units = (
+                    unit or "<None>"
+                    for unit in converter.get_convertible_units(metadata_unit)
+                )
                 valid_units_str = ", ".join(sorted(valid_units))
                 report_issue(
                     UNITS_CHANGED_ISSUE,

@@ -55,6 +55,7 @@ from homeassistant.util.unit_conversion import (
     ElectricPotentialConverter,
     EnergyConverter,
     EnergyDistanceConverter,
+    EnergyPriceConverter,
     FrequencyConverter,
     InformationConverter,
     MassConverter,
@@ -228,6 +229,13 @@ class NumberDeviceClass(StrEnum):
     consumed by an electric car.
 
     Unit of measurement: `kWh/100km`, `Wh/km`, `mi/kWh`, `km/kWh`
+    """
+
+    ENERGY_PRICE = "energy_price"
+    """Price of energy.
+
+    Unit of measurement: `<currency>/<energy unit>`, for example `EUR/kWh`.
+    The currency should be an ISO4217 currency code.
     """
 
     ENERGY_STORAGE = "energy_storage"
@@ -663,6 +671,7 @@ UNIT_CONVERTERS: dict[NumberDeviceClass, type[BaseUnitConverter]] = {
     NumberDeviceClass.DURATION: DurationConverter,
     NumberDeviceClass.ENERGY: EnergyConverter,
     NumberDeviceClass.ENERGY_DISTANCE: EnergyDistanceConverter,
+    NumberDeviceClass.ENERGY_PRICE: EnergyPriceConverter,
     NumberDeviceClass.ENERGY_STORAGE: EnergyConverter,
     NumberDeviceClass.FREQUENCY: FrequencyConverter,
     NumberDeviceClass.GAS: VolumeConverter,

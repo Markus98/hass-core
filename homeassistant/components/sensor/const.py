@@ -54,6 +54,7 @@ from homeassistant.util.unit_conversion import (
     ElectricPotentialConverter,
     EnergyConverter,
     EnergyDistanceConverter,
+    EnergyPriceConverter,
     FrequencyConverter,
     InformationConverter,
     MassConverter,
@@ -257,6 +258,16 @@ class SensorDeviceClass(StrEnum):
 
     Unit of measurement: `kWh/100km`, `Wh/km`,
     `mi/kWh`, `km/kWh`
+    """
+
+    ENERGY_PRICE = "energy_price"
+    """Price of energy.
+
+    Use this device class for sensors measuring the price of
+    a unit of energy, for example the electricity price.
+
+    Unit of measurement: `<currency>/<energy unit>`, for example `EUR/kWh`.
+    The currency should be an ISO4217 currency code.
     """
 
     ENERGY_STORAGE = "energy_storage"
@@ -619,6 +630,7 @@ UNIT_CONVERTERS: dict[SensorDeviceClass | str | None, type[BaseUnitConverter]] =
     SensorDeviceClass.DURATION: DurationConverter,
     SensorDeviceClass.ENERGY: EnergyConverter,
     SensorDeviceClass.ENERGY_DISTANCE: EnergyDistanceConverter,
+    SensorDeviceClass.ENERGY_PRICE: EnergyPriceConverter,
     SensorDeviceClass.ENERGY_STORAGE: EnergyConverter,
     SensorDeviceClass.FREQUENCY: FrequencyConverter,
     SensorDeviceClass.GAS: VolumeConverter,
@@ -838,6 +850,7 @@ DEVICE_CLASS_STATE_CLASSES: dict[SensorDeviceClass, set[SensorStateClass]] = {
         SensorStateClass.TOTAL_INCREASING,
     },
     SensorDeviceClass.ENERGY_DISTANCE: {SensorStateClass.MEASUREMENT},
+    SensorDeviceClass.ENERGY_PRICE: {SensorStateClass.MEASUREMENT},
     SensorDeviceClass.ENERGY_STORAGE: {SensorStateClass.MEASUREMENT},
     SensorDeviceClass.ENUM: set(),
     SensorDeviceClass.FREQUENCY: {SensorStateClass.MEASUREMENT},

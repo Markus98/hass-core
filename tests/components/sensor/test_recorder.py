@@ -71,7 +71,13 @@ from homeassistant.components.sensor.recorder import (
     STATE_CLASS_REMOVED_ISSUE,
     UNITS_CHANGED_ISSUE,
 )
-from homeassistant.const import ATTR_FRIENDLY_NAME, DEGREE, STATE_UNAVAILABLE, Platform
+from homeassistant.const import (
+    ATTR_FRIENDLY_NAME,
+    DEGREE,
+    STATE_UNAVAILABLE,
+    Platform,
+    UnitOfEnergy,
+)
 from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
@@ -3572,6 +3578,9 @@ async def test_list_statistic_ids_unsupported(
         (None, "ft³", "ft3", "volume", 13.050847, -10, 30),
         (None, "ft³/min", "ft³/m", "volume_flow_rate", 13.050847, -10, 30),
         (None, "m³", "m3", "volume", 13.050847, -10, 30),
+        # Can't convert between currencies
+        ("energy_price", "EUR/kWh", "SEK/kWh", "energy_price", 13.050847, -10, 30),
+        ("energy_price", "EUR/kWh", "c/kWh", "energy_price", 13.050847, -10, 30),
     ],
 )
 async def test_compile_hourly_statistics_changing_units_1(
@@ -3938,6 +3947,17 @@ async def test_compile_hourly_statistics_changing_units_3(
         (None, "%", None, "unitless", 13.050847, -10, 30, 0.01),
         (None, "W", "kW", "power", 13.050847, -10, 30, 0.001),
         (None, "kW", "W", "power", 13.050847, -10, 30, 1000),
+        (
+            "energy_price",
+            "EUR/kWh",
+            "EUR/MWh",
+            "energy_price",
+            13.050847,
+            -10,
+            30,
+            1000,
+        ),
+        ("energy_price", "c/MWh", "c/kWh", "energy_price", 13.050847, -10, 30, 0.001),
     ],
 )
 async def test_compile_hourly_statistics_convert_units_1(
@@ -4666,6 +4686,21 @@ async def test_compile_hourly_statistics_custom_equivalent_units(
             "carbon_monoxide",
             1 / 1.164409,
             1 / 1.164409,
+            13.050847,
+            13.333333,
+            -10,
+            30,
+        ),
+        # Existing price statistics adopt the energy_price unit class
+        (
+            "energy_price",
+            "EUR/kWh",
+            "EUR/kWh",
+            "EUR/MWh",
+            None,
+            "energy_price",
+            1,
+            1000,
             13.050847,
             13.333333,
             -10,
@@ -7036,6 +7071,109 @@ async def async_record_states_partially_unavailable(
 
 
 @pytest.mark.usefixtures("enable_custom_integrations")
+async def test_validate_statistics_energy_price(
+    hass: HomeAssistant, hass_ws_client: WebSocketGenerator
+) -> None:
+    """Test validate_statistics for an energy price sensor.
+
+    Changing the energy unit is supported, changing the currency is not.
+    """
+    now = get_start_time(dt_util.utcnow())
+    attributes = {"device_class": "energy_price", "state_class": "measurement"}
+
+    await async_setup_component(hass, DOMAIN, {})
+    await async_recorder_block_till_done(hass)
+    client = await hass_ws_client()
+
+    hass.states.async_set(
+        "sensor.test",
+        0.1,
+        attributes={**attributes, "unit_of_measurement": "EUR/kWh"},
+        timestamp=now.timestamp(),
+    )
+    await async_recorder_block_till_done(hass)
+    do_adhoc_statistics(hass, start=now)
+    await async_recorder_block_till_done(hass)
+    await assert_validation_result(hass, client, {}, {})
+
+    # Same currency, other energy unit - empty response
+    hass.states.async_set(
+        "sensor.test",
+        100,
+        attributes={**attributes, "unit_of_measurement": "EUR/MWh"},
+        timestamp=now.timestamp(),
+    )
+    await async_recorder_block_till_done(hass)
+    await assert_validation_result(hass, client, {}, {})
+
+    do_adhoc_statistics(hass, start=now + timedelta(hours=1))
+    await async_recorder_block_till_done(hass)
+    await assert_validation_result(hass, client, {}, {})
+
+    # Other currency - expect error
+    hass.states.async_set(
+        "sensor.test",
+        1,
+        attributes={**attributes, "unit_of_measurement": "SEK/kWh"},
+        timestamp=now.timestamp(),
+    )
+    await async_recorder_block_till_done(hass)
+    expected = {
+        "sensor.test": [
+            {
+                "data": {
+                    "metadata_unit": "EUR/kWh",
+                    "metadata_unit_class": "energy_price",
+                    "state_unit": "SEK/kWh",
+                    "state_unit_class": "energy_price",
+                    "statistic_id": "sensor.test",
+                    "supported_unit": ", ".join(
+                        sorted(f"EUR/{unit}" for unit in UnitOfEnergy)
+                    ),
+                },
+                "type": UNITS_CHANGED_ISSUE,
+            }
+        ],
+    }
+    await assert_validation_result(hass, client, expected, {UNITS_CHANGED_ISSUE})
+
+
+@pytest.mark.parametrize(
+    ("requested_unit", "factor"),
+    [
+        ("EUR/MWh", 1000),
+        # A unit in another currency is not applied
+        ("SEK/MWh", 1),
+    ],
+)
+async def test_statistics_during_period_energy_price_units(
+    hass: HomeAssistant, requested_unit: str, factor: float
+) -> None:
+    """Test requesting energy price statistics in another unit."""
+    now = get_start_time(dt_util.utcnow())
+    await async_setup_component(hass, DOMAIN, {})
+    await async_recorder_block_till_done(hass)
+
+    hass.states.async_set(
+        "sensor.test",
+        0.1,
+        attributes={
+            "device_class": "energy_price",
+            "state_class": "measurement",
+            "unit_of_measurement": "EUR/kWh",
+        },
+        timestamp=now.timestamp(),
+    )
+    await async_recorder_block_till_done(hass)
+    do_adhoc_statistics(hass, start=now)
+    await async_wait_recording_done(hass)
+
+    stats = statistics_during_period(
+        hass, now, period="5minute", units={"energy_price": requested_unit}
+    )
+    assert stats["sensor.test"][0]["mean"] == pytest.approx(0.1 * factor)
+
+
 async def test_exclude_attributes(hass: HomeAssistant) -> None:
     """Test sensor attributes to be excluded."""
     entity0 = MockSensor(

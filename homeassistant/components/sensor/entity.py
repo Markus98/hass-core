@@ -91,7 +91,7 @@ def _calculate_precision_from_ratio(
         return None
     converter = UNIT_CONVERTERS[device_class]
 
-    if from_unit not in converter.VALID_UNITS or to_unit not in converter.VALID_UNITS:
+    if not converter.can_convert(from_unit, to_unit):
         return None
 
     # Scale the precision when converting to a larger or smaller unit
@@ -210,9 +210,9 @@ class SensorEntity(Entity, cached_properties=CACHED_PROPERTIES_WITH_ATTR_):
 
         # Make sure we can convert the units
         if (
-            (unit_converter := UNIT_CONVERTERS.get(self.device_class)) is None
-            or registry_unit not in unit_converter.VALID_UNITS
-            or self.unit_of_measurement not in unit_converter.VALID_UNITS
+            unit_converter := UNIT_CONVERTERS.get(self.device_class)
+        ) is None or not unit_converter.can_convert(
+            registry_unit, self.unit_of_measurement
         ):
             return
 
@@ -310,6 +310,33 @@ class SensorEntity(Entity, cached_properties=CACHED_PROPERTIES_WITH_ATTR_):
 
         return None
 
+    def _validate_unit_by_converter(
+        self, device_class: SensorDeviceClass | None, unit: str | None
+    ) -> None:
+        """Warn once if the unit is not valid for a device class without unit set."""
+        if (
+            self._invalid_unit_of_measurement_reported
+            or not device_class
+            or device_class in DEVICE_CLASS_UNITS
+            or not (converter := UNIT_CONVERTERS.get(device_class))
+            or converter.is_valid_unit(unit)
+        ):
+            return
+        self._invalid_unit_of_measurement_reported = True
+        _LOGGER.warning(
+            (
+                "Entity %s (%s) is using native unit of measurement '%s' which "
+                "is not a valid unit for the device class ('%s') it is using; "
+                "Please update your configuration if your entity is manually "
+                "configured, otherwise %s"
+            ),
+            self.entity_id,
+            type(self),
+            unit,
+            device_class,
+            self._suggest_report_issue(),
+        )
+
     def _is_valid_suggested_unit(self, suggested_unit_of_measurement: str) -> bool:
         """Validate the suggested unit.
 
@@ -323,9 +350,9 @@ class SensorEntity(Entity, cached_properties=CACHED_PROPERTIES_WITH_ATTR_):
 
         # Make sure there is a unit converter and it supports both units
         if (
-            (unit_converter := UNIT_CONVERTERS.get(self.device_class))
-            and self.__native_unit_of_measurement_compat in unit_converter.VALID_UNITS
-            and suggested_unit_of_measurement in unit_converter.VALID_UNITS
+            unit_converter := UNIT_CONVERTERS.get(self.device_class)
+        ) and unit_converter.can_convert(
+            self.__native_unit_of_measurement_compat, suggested_unit_of_measurement
         ):
             return True
 
@@ -714,6 +741,8 @@ class SensorEntity(Entity, cached_properties=CACHED_PROPERTIES_WITH_ATTR_):
                 report_issue,
             )
 
+        self._validate_unit_by_converter(device_class, native_unit_of_measurement)
+
         # Validate unit of measurement used for sensors with a state class
         if (
             state_class
@@ -845,15 +874,10 @@ class SensorEntity(Entity, cached_properties=CACHED_PROPERTIES_WITH_ATTR_):
         if (device_class := self.device_class) not in UNIT_CONVERTERS:
             return Undefined
 
-        if (
-            self.__native_unit_of_measurement_compat
-            not in UNIT_CONVERTERS[device_class].VALID_UNITS
+        custom_unit = sensor_options[secondary_key]
+        if not UNIT_CONVERTERS[device_class].can_convert(
+            self.__native_unit_of_measurement_compat, custom_unit
         ):
-            return Undefined
-
-        if (custom_unit := sensor_options[secondary_key]) not in UNIT_CONVERTERS[
-            device_class
-        ].VALID_UNITS:
             return Undefined
 
         return cast(str, custom_unit)

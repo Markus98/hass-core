@@ -29,6 +29,7 @@ from homeassistant.util.unit_conversion import (
     ElectricPotentialConverter,
     EnergyConverter,
     EnergyDistanceConverter,
+    EnergyPriceConverter,
     FrequencyConverter,
     InformationConverter,
     MassConverter,
@@ -71,6 +72,14 @@ _LOGGER = logging.getLogger(__name__)
 CLEAR_STATISTICS_TIME_OUT = 10
 UPDATE_STATISTICS_METADATA_TIME_OUT = 10
 
+
+def _valid_energy_price_unit(value: Any) -> str:
+    """Validate an energy price unit."""
+    if not EnergyPriceConverter.is_valid_unit(value):
+        raise probatio.Invalid(f"{value} is not a valid energy price unit")
+    return cast(str, value)
+
+
 UNIT_SCHEMA = probatio.Schema(
     {
         probatio.Optional("apparent_power"): probatio.In(
@@ -99,6 +108,7 @@ UNIT_SCHEMA = probatio.Schema(
         probatio.Optional("energy_distance"): probatio.In(
             EnergyDistanceConverter.VALID_UNITS
         ),
+        probatio.Optional("energy_price"): _valid_energy_price_unit,
         probatio.Optional("frequency"): probatio.In(FrequencyConverter.VALID_UNITS),
         probatio.Optional("information"): probatio.In(InformationConverter.VALID_UNITS),
         probatio.Optional("mass"): probatio.In(MassConverter.VALID_UNITS),
@@ -588,10 +598,8 @@ async def ws_adjust_sum_statistics(
         if statistics_unit == adjustment_unit:
             return True
         if (
-            (converter := UNIT_CLASS_TO_UNIT_CONVERTER.get(unit_class)) is not None
-            and statistics_unit in converter.VALID_UNITS
-            and adjustment_unit in converter.VALID_UNITS
-        ):
+            converter := UNIT_CLASS_TO_UNIT_CONVERTER.get(unit_class)
+        ) is not None and converter.can_convert(statistics_unit, adjustment_unit):
             return True
         return False
 

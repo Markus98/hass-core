@@ -738,6 +738,7 @@
     "duration",
     "energy",
     "energy_distance",
+    "energy_price",
     "energy_storage",
     "frequency",
     "gas",

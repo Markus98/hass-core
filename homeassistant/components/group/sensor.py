@@ -683,7 +683,9 @@ class SensorGroup(GroupEntity, SensorEntity):
                 # Test if uom's in device class is convertible
                 (device_class := self.device_class) in UNIT_CONVERTERS
                 and all(
-                    uom in UNIT_CONVERTERS[device_class].VALID_UNITS
+                    UNIT_CONVERTERS[device_class].can_convert(
+                        uom, unit_of_measurements[0]
+                    )
                     for uom in unit_of_measurements
                 )
             )
@@ -761,7 +763,7 @@ class SensorGroup(GroupEntity, SensorEntity):
         native_uom = self.native_unit_of_measurement
         if (device_class := self.device_class) in UNIT_CONVERTERS and native_uom:
             self._can_convert = True
-            return UNIT_CONVERTERS[device_class].VALID_UNITS
+            return UNIT_CONVERTERS[device_class].get_convertible_units(native_uom)
         if device_class and (device_class) in DEVICE_CLASS_UNITS and native_uom:
             valid_uoms: set = DEVICE_CLASS_UNITS[device_class]
             return valid_uoms

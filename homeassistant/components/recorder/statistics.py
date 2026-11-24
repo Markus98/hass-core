@@ -59,6 +59,7 @@ from homeassistant.util.unit_conversion import (
     ElectricPotentialConverter,
     EnergyConverter,
     EnergyDistanceConverter,
+    EnergyPriceConverter,
     FrequencyConverter,
     InformationConverter,
     MassConverter,
@@ -233,6 +234,7 @@ _PRIMARY_UNIT_CONVERTERS: list[type[BaseUnitConverter]] = [
 
 _SECONDARY_UNIT_CONVERTERS: list[type[BaseUnitConverter]] = [
     CarbonMonoxideConcentrationConverter,
+    EnergyPriceConverter,
     NitrogenDioxideConcentrationConverter,
     NitrogenMonoxideConcentrationConverter,
     OzoneConcentrationConverter,
@@ -354,7 +356,7 @@ def _get_unit_converter(
     """
     if (
         conv := UNIT_CLASS_TO_UNIT_CONVERTER.get(unit_class)
-    ) is not None and from_unit in conv.VALID_UNITS:
+    ) is not None and conv.is_valid_unit(from_unit):
         return conv
     if (conv := STATISTIC_UNIT_TO_UNIT_CONVERTER.get(from_unit)) is not None:
         return conv
@@ -376,7 +378,9 @@ def get_display_unit(
     if state := hass.states.get(statistic_id):
         state_unit = state.attributes.get(EntityStateAttribute.UNIT_OF_MEASUREMENT)
 
-    if state_unit == statistic_unit or state_unit not in converter.VALID_UNITS:
+    if state_unit == statistic_unit or not converter.can_convert(
+        statistic_unit, state_unit
+    ):
         # Guard against invalid state unit in the DB
         return statistic_unit
 
@@ -400,7 +404,7 @@ def _get_statistic_to_display_unit_converter(
     else:
         display_unit = state_unit
 
-    if display_unit not in converter.VALID_UNITS:
+    if not converter.can_convert(statistic_unit, display_unit):
         # Guard against invalid state unit in the DB
         return None
 
@@ -446,7 +450,7 @@ def _get_unit_converter_func(
 ) -> Callable[[float | None], float | None] | None:
     """Prepare a converter from a unit to another unit."""
     if (conv := _get_unit_converter(unit_class, from_unit)) is not None:
-        if from_unit in conv.VALID_UNITS and to_unit in conv.VALID_UNITS:
+        if conv.can_convert(from_unit, to_unit):
             if from_unit == to_unit:
                 return None
             return conv.converter_factory_allow_none(
@@ -460,7 +464,7 @@ def can_convert_units(
 ) -> bool:
     """Return True if it's possible to convert from from_unit to to_unit."""
     if (converter := _get_unit_converter(unit_class, from_unit)) is not None:
-        if from_unit in converter.VALID_UNITS and to_unit in converter.VALID_UNITS:
+        if converter.can_convert(from_unit, to_unit):
             return True
     return False
 
@@ -1058,7 +1062,7 @@ def async_update_statistics_metadata(
         if (converter := UNIT_CLASS_TO_UNIT_CONVERTER.get(new_unit_class)) is None:
             raise HomeAssistantError(f"Unsupported unit_class: '{new_unit_class}'")
 
-        if new_unit_of_measurement not in converter.VALID_UNITS:
+        if not converter.is_valid_unit(new_unit_of_measurement):
             raise HomeAssistantError(
                 f"Unsupported unit_of_measurement '{new_unit_of_measurement}' "
                 f"for unit_class '{new_unit_class}'"
@@ -2834,7 +2838,7 @@ def _async_import_statistics(
         if (converter := UNIT_CLASS_TO_UNIT_CONVERTER.get(unit_class)) is None:
             raise HomeAssistantError(f"Unsupported unit_class: '{unit_class}'")
 
-        if metadata["unit_of_measurement"] not in converter.VALID_UNITS:
+        if not converter.is_valid_unit(metadata["unit_of_measurement"]):
             raise HomeAssistantError(
                 f"Unsupported unit_of_measurement '{metadata['unit_of_measurement']}' "
                 f"for unit_class '{unit_class}'"

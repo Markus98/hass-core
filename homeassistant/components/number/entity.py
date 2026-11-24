@@ -454,9 +454,9 @@ class NumberEntity(Entity, cached_properties=CACHED_PROPERTIES_WITH_ATTR_):
             (number_options := self.registry_entry.options.get(DOMAIN))
             and (custom_unit := number_options.get(CONF_UNIT_OF_MEASUREMENT))
             and (device_class := self.device_class) in UNIT_CONVERTERS
-            and self.__native_unit_of_measurement_compat
-            in UNIT_CONVERTERS[device_class].VALID_UNITS
-            and custom_unit in UNIT_CONVERTERS[device_class].VALID_UNITS
+            and UNIT_CONVERTERS[device_class].can_convert(
+                self.__native_unit_of_measurement_compat, custom_unit
+            )
         ):
             self._number_option_unit_of_measurement = custom_unit
             return

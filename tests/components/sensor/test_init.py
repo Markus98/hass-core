@@ -3099,7 +3099,10 @@ def test_device_class_units_state_classes(hass: HomeAssistant) -> None:
     # - Device classes enumerated in NON_NUMERIC_DEVICE_CLASSES
     assert set(DEVICE_CLASS_UNITS) == set(
         SensorDeviceClass
-    ) - NON_NUMERIC_DEVICE_CLASSES - {SensorDeviceClass.MONETARY}
+    ) - NON_NUMERIC_DEVICE_CLASSES - {
+        SensorDeviceClass.ENERGY_PRICE,
+        SensorDeviceClass.MONETARY,
+    }
     # DEVICE_CLASS_STATE_CLASSES should include all device classes
     assert set(DEVICE_CLASS_STATE_CLASSES) == set(SensorDeviceClass)
 
@@ -3236,6 +3239,7 @@ def test_device_class_units_are_complete() -> None:
     """Test that the device class units enum is complete."""
     no_unit_device_classes = {
         SensorDeviceClass.DATE,
+        SensorDeviceClass.ENERGY_PRICE,
         SensorDeviceClass.ENUM,
         SensorDeviceClass.MONETARY,
         SensorDeviceClass.TIMESTAMP,
