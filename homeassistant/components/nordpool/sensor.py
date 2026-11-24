@@ -345,6 +345,7 @@ class NordpoolPriceSensor(NordpoolBaseEntity, SensorEntity):
         """Initiate Nord Pool sensor."""
         super().__init__(coordinator, entity_description, area)
         self._attr_native_unit_of_measurement = f"{currency}/kWh"
+        self._attr_device_class = SensorDeviceClass.ENERGY_PRICE
 
     @property
     @override
@@ -404,6 +405,7 @@ class NordpoolDailyAveragePriceSensor(NordpoolBaseEntity, SensorEntity):
         """Initiate Nord Pool sensor."""
         super().__init__(coordinator, entity_description, area)
         self._attr_native_unit_of_measurement = f"{currency}/kWh"
+        self._attr_device_class = SensorDeviceClass.ENERGY_PRICE
 
     @property
     @override

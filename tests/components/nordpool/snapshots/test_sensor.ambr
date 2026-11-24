@@ -79,7 +79,7 @@
         'suggested_display_precision': 2,
       }),
     }),
-    'original_device_class': None,
+    'original_device_class': <SensorDeviceClass.ENERGY_PRICE: 'energy_price'>,
     'original_icon': None,
     'original_name': 'Current price',
     'platform': 'nordpool',
@@ -94,6 +94,7 @@
 # name: test_sensor[load_platforms0][sensor.nord_pool_se3_current_price-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy_price',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE3 Current price',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'SEK/kWh',
@@ -136,7 +137,7 @@
         'suggested_display_precision': 2,
       }),
     }),
-    'original_device_class': None,
+    'original_device_class': <SensorDeviceClass.ENERGY_PRICE: 'energy_price'>,
     'original_icon': None,
     'original_name': 'Daily average',
     'platform': 'nordpool',
@@ -151,6 +152,7 @@
 # name: test_sensor[load_platforms0][sensor.nord_pool_se3_daily_average-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy_price',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE3 Daily average',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'SEK/kWh',
@@ -244,7 +246,7 @@
         'suggested_display_precision': 2,
       }),
     }),
-    'original_device_class': None,
+    'original_device_class': <SensorDeviceClass.ENERGY_PRICE: 'energy_price'>,
     'original_icon': None,
     'original_name': 'Highest price',
     'platform': 'nordpool',
@@ -259,6 +261,7 @@
 # name: test_sensor[load_platforms0][sensor.nord_pool_se3_highest_price-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy_price',
       'end': '2025-10-01T17:15:00+00:00',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE3 Highest price',
       'start': '2025-10-01T17:00:00+00:00',
@@ -351,7 +354,7 @@
         'suggested_display_precision': 2,
       }),
     }),
-    'original_device_class': None,
+    'original_device_class': <SensorDeviceClass.ENERGY_PRICE: 'energy_price'>,
     'original_icon': None,
     'original_name': 'Lowest price',
     'platform': 'nordpool',
@@ -366,6 +369,7 @@
 # name: test_sensor[load_platforms0][sensor.nord_pool_se3_lowest_price-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy_price',
       'end': '2025-10-01T02:15:00+00:00',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE3 Lowest price',
       'start': '2025-10-01T02:00:00+00:00',
@@ -407,7 +411,7 @@
         'suggested_display_precision': 2,
       }),
     }),
-    'original_device_class': None,
+    'original_device_class': <SensorDeviceClass.ENERGY_PRICE: 'energy_price'>,
     'original_icon': None,
     'original_name': 'Next price',
     'platform': 'nordpool',
@@ -422,6 +426,7 @@
 # name: test_sensor[load_platforms0][sensor.nord_pool_se3_next_price-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy_price',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE3 Next price',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'SEK/kWh',
     }),
@@ -1280,7 +1285,7 @@
         'suggested_display_precision': 2,
       }),
     }),
-    'original_device_class': None,
+    'original_device_class': <SensorDeviceClass.ENERGY_PRICE: 'energy_price'>,
     'original_icon': None,
     'original_name': 'Previous price',
     'platform': 'nordpool',
@@ -1295,6 +1300,7 @@
 # name: test_sensor[load_platforms0][sensor.nord_pool_se3_previous_price-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy_price',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE3 Previous price',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'SEK/kWh',
     }),
@@ -1386,7 +1392,7 @@
         'suggested_display_precision': 2,
       }),
     }),
-    'original_device_class': None,
+    'original_device_class': <SensorDeviceClass.ENERGY_PRICE: 'energy_price'>,
     'original_icon': None,
     'original_name': 'Current price',
     'platform': 'nordpool',
@@ -1401,6 +1407,7 @@
 # name: test_sensor[load_platforms0][sensor.nord_pool_se4_current_price-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy_price',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE4 Current price',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'SEK/kWh',
@@ -1443,7 +1450,7 @@
         'suggested_display_precision': 2,
       }),
     }),
-    'original_device_class': None,
+    'original_device_class': <SensorDeviceClass.ENERGY_PRICE: 'energy_price'>,
     'original_icon': None,
     'original_name': 'Daily average',
     'platform': 'nordpool',
@@ -1458,6 +1465,7 @@
 # name: test_sensor[load_platforms0][sensor.nord_pool_se4_daily_average-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy_price',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE4 Daily average',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'SEK/kWh',
@@ -1551,7 +1559,7 @@
         'suggested_display_precision': 2,
       }),
     }),
-    'original_device_class': None,
+    'original_device_class': <SensorDeviceClass.ENERGY_PRICE: 'energy_price'>,
     'original_icon': None,
     'original_name': 'Highest price',
     'platform': 'nordpool',
@@ -1566,6 +1574,7 @@
 # name: test_sensor[load_platforms0][sensor.nord_pool_se4_highest_price-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy_price',
       'end': '2025-10-01T17:15:00+00:00',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE4 Highest price',
       'start': '2025-10-01T17:00:00+00:00',
@@ -1658,7 +1667,7 @@
         'suggested_display_precision': 2,
       }),
     }),
-    'original_device_class': None,
+    'original_device_class': <SensorDeviceClass.ENERGY_PRICE: 'energy_price'>,
     'original_icon': None,
     'original_name': 'Lowest price',
     'platform': 'nordpool',
@@ -1673,6 +1682,7 @@
 # name: test_sensor[load_platforms0][sensor.nord_pool_se4_lowest_price-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy_price',
       'end': '2025-10-01T18:15:00+00:00',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE4 Lowest price',
       'start': '2025-10-01T18:00:00+00:00',
@@ -1714,7 +1724,7 @@
         'suggested_display_precision': 2,
       }),
     }),
-    'original_device_class': None,
+    'original_device_class': <SensorDeviceClass.ENERGY_PRICE: 'energy_price'>,
     'original_icon': None,
     'original_name': 'Next price',
     'platform': 'nordpool',
@@ -1729,6 +1739,7 @@
 # name: test_sensor[load_platforms0][sensor.nord_pool_se4_next_price-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy_price',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE4 Next price',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'SEK/kWh',
     }),
@@ -2587,7 +2598,7 @@
         'suggested_display_precision': 2,
       }),
     }),
-    'original_device_class': None,
+    'original_device_class': <SensorDeviceClass.ENERGY_PRICE: 'energy_price'>,
     'original_icon': None,
     'original_name': 'Previous price',
     'platform': 'nordpool',
@@ -2602,6 +2613,7 @@
 # name: test_sensor[load_platforms0][sensor.nord_pool_se4_previous_price-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy_price',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE4 Previous price',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'SEK/kWh',
     }),
