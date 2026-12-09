@@ -34,6 +34,11 @@
         "name": "Tomorrow price available"
       }
     },
+    "forecast": {
+      "electricity_prices": {
+        "name": "Electricity prices"
+      }
+    },
     "sensor": {
       "block_average": {
         "name": "{block} average"

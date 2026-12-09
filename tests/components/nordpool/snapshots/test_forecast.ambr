@@ -1,0 +1,563 @@
+# serializer version: 1
+# name: test_forecast
+  dict({
+    'created_at': '2025-10-01T11:25:06.148436+00:00',
+    'entity_id': 'sensor.nord_pool_se3_current_price',
+    'points': list([
+      dict({
+        'datetime': '2025-10-01T18:00:00+00:00',
+        'value': 1.99796,
+      }),
+      dict({
+        'datetime': '2025-10-01T18:15:00+00:00',
+        'value': 1.42403,
+      }),
+      dict({
+        'datetime': '2025-10-01T18:30:00+00:00',
+        'value': 1.21681,
+      }),
+      dict({
+        'datetime': '2025-10-01T18:45:00+00:00',
+        'value': 1.0701500000000002,
+      }),
+      dict({
+        'datetime': '2025-10-01T19:00:00+00:00',
+        'value': 1.21814,
+      }),
+      dict({
+        'datetime': '2025-10-01T19:15:00+00:00',
+        'value': 1.1358,
+      }),
+      dict({
+        'datetime': '2025-10-01T19:30:00+00:00',
+        'value': 0.95996,
+      }),
+      dict({
+        'datetime': '2025-10-01T19:45:00+00:00',
+        'value': 0.9136599999999999,
+      }),
+      dict({
+        'datetime': '2025-10-01T20:00:00+00:00',
+        'value': 1.00163,
+      }),
+      dict({
+        'datetime': '2025-10-01T20:15:00+00:00',
+        'value': 0.933,
+      }),
+      dict({
+        'datetime': '2025-10-01T20:30:00+00:00',
+        'value': 0.8745299999999999,
+      }),
+      dict({
+        'datetime': '2025-10-01T20:45:00+00:00',
+        'value': 0.82171,
+      }),
+      dict({
+        'datetime': '2025-10-01T21:00:00+00:00',
+        'value': 0.8605,
+      }),
+      dict({
+        'datetime': '2025-10-01T21:15:00+00:00',
+        'value': 0.84016,
+      }),
+      dict({
+        'datetime': '2025-10-01T21:30:00+00:00',
+        'value': 0.82005,
+      }),
+      dict({
+        'datetime': '2025-10-01T21:45:00+00:00',
+        'value': 0.7856799999999999,
+      }),
+      dict({
+        'datetime': '2025-10-01T22:00:00+00:00',
+        'value': 0.93322,
+      }),
+      dict({
+        'datetime': '2025-10-01T22:15:00+00:00',
+        'value': 0.85422,
+      }),
+      dict({
+        'datetime': '2025-10-01T22:30:00+00:00',
+        'value': 0.8095399999999999,
+      }),
+      dict({
+        'datetime': '2025-10-01T22:45:00+00:00',
+        'value': 0.81174,
+      }),
+      dict({
+        'datetime': '2025-10-01T23:00:00+00:00',
+        'value': 0.83513,
+      }),
+      dict({
+        'datetime': '2025-10-01T23:15:00+00:00',
+        'value': 0.82885,
+      }),
+      dict({
+        'datetime': '2025-10-01T23:30:00+00:00',
+        'value': 0.79663,
+      }),
+      dict({
+        'datetime': '2025-10-01T23:45:00+00:00',
+        'value': 0.7067,
+      }),
+      dict({
+        'datetime': '2025-10-02T00:00:00+00:00',
+        'value': 0.69523,
+      }),
+      dict({
+        'datetime': '2025-10-02T00:15:00+00:00',
+        'value': 0.69512,
+      }),
+      dict({
+        'datetime': '2025-10-02T00:30:00+00:00',
+        'value': 0.68486,
+      }),
+      dict({
+        'datetime': '2025-10-02T00:45:00+00:00',
+        'value': 0.6730499999999999,
+      }),
+      dict({
+        'datetime': '2025-10-02T01:00:00+00:00',
+        'value': 0.69501,
+      }),
+      dict({
+        'datetime': '2025-10-02T01:15:00+00:00',
+        'value': 0.69335,
+      }),
+      dict({
+        'datetime': '2025-10-02T01:30:00+00:00',
+        'value': 0.7024,
+      }),
+      dict({
+        'datetime': '2025-10-02T01:45:00+00:00',
+        'value': 0.7494,
+      }),
+      dict({
+        'datetime': '2025-10-02T02:00:00+00:00',
+        'value': 0.7968500000000001,
+      }),
+      dict({
+        'datetime': '2025-10-02T02:15:00+00:00',
+        'value': 0.8111900000000001,
+      }),
+      dict({
+        'datetime': '2025-10-02T02:30:00+00:00',
+        'value': 0.8038,
+      }),
+      dict({
+        'datetime': '2025-10-02T02:45:00+00:00',
+        'value': 0.83911,
+      }),
+      dict({
+        'datetime': '2025-10-02T03:00:00+00:00',
+        'value': 0.8252,
+      }),
+      dict({
+        'datetime': '2025-10-02T03:15:00+00:00',
+        'value': 0.83878,
+      }),
+      dict({
+        'datetime': '2025-10-02T03:30:00+00:00',
+        'value': 0.90619,
+      }),
+      dict({
+        'datetime': '2025-10-02T03:45:00+00:00',
+        'value': 1.05779,
+      }),
+      dict({
+        'datetime': '2025-10-02T04:00:00+00:00',
+        'value': 0.91215,
+      }),
+      dict({
+        'datetime': '2025-10-02T04:15:00+00:00',
+        'value': 1.13128,
+      }),
+      dict({
+        'datetime': '2025-10-02T04:30:00+00:00',
+        'value': 1.29468,
+      }),
+      dict({
+        'datetime': '2025-10-02T04:45:00+00:00',
+        'value': 1.6258,
+      }),
+      dict({
+        'datetime': '2025-10-02T05:00:00+00:00',
+        'value': 1.64931,
+      }),
+      dict({
+        'datetime': '2025-10-02T05:15:00+00:00',
+        'value': 1.83125,
+      }),
+      dict({
+        'datetime': '2025-10-02T05:30:00+00:00',
+        'value': 1.74331,
+      }),
+      dict({
+        'datetime': '2025-10-02T05:45:00+00:00',
+        'value': 1.54504,
+      }),
+      dict({
+        'datetime': '2025-10-02T06:00:00+00:00',
+        'value': 1.78347,
+      }),
+      dict({
+        'datetime': '2025-10-02T06:15:00+00:00',
+        'value': 1.47089,
+      }),
+      dict({
+        'datetime': '2025-10-02T06:30:00+00:00',
+        'value': 1.19108,
+      }),
+      dict({
+        'datetime': '2025-10-02T06:45:00+00:00',
+        'value': 1.0122200000000001,
+      }),
+      dict({
+        'datetime': '2025-10-02T07:00:00+00:00',
+        'value': 1.27869,
+      }),
+      dict({
+        'datetime': '2025-10-02T07:15:00+00:00',
+        'value': 1.1701199999999998,
+      }),
+      dict({
+        'datetime': '2025-10-02T07:30:00+00:00',
+        'value': 0.93709,
+      }),
+      dict({
+        'datetime': '2025-10-02T07:45:00+00:00',
+        'value': 0.8159400000000001,
+      }),
+      dict({
+        'datetime': '2025-10-02T08:00:00+00:00',
+        'value': 1.0446600000000001,
+      }),
+      dict({
+        'datetime': '2025-10-02T08:15:00+00:00',
+        'value': 1.02061,
+      }),
+      dict({
+        'datetime': '2025-10-02T08:30:00+00:00',
+        'value': 0.86614,
+      }),
+      dict({
+        'datetime': '2025-10-02T08:45:00+00:00',
+        'value': 0.77434,
+      }),
+      dict({
+        'datetime': '2025-10-02T09:00:00+00:00',
+        'value': 0.92826,
+      }),
+      dict({
+        'datetime': '2025-10-02T09:15:00+00:00',
+        'value': 0.83447,
+      }),
+      dict({
+        'datetime': '2025-10-02T09:30:00+00:00',
+        'value': 0.71233,
+      }),
+      dict({
+        'datetime': '2025-10-02T09:45:00+00:00',
+        'value': 0.64646,
+      }),
+      dict({
+        'datetime': '2025-10-02T10:00:00+00:00',
+        'value': 0.6929099999999999,
+      }),
+      dict({
+        'datetime': '2025-10-02T10:15:00+00:00',
+        'value': 0.62759,
+      }),
+      dict({
+        'datetime': '2025-10-02T10:30:00+00:00',
+        'value': 0.63002,
+      }),
+      dict({
+        'datetime': '2025-10-02T10:45:00+00:00',
+        'value': 0.62594,
+      }),
+      dict({
+        'datetime': '2025-10-02T11:00:00+00:00',
+        'value': 0.56338,
+      }),
+      dict({
+        'datetime': '2025-10-02T11:15:00+00:00',
+        'value': 0.5884199999999999,
+      }),
+      dict({
+        'datetime': '2025-10-02T11:30:00+00:00',
+        'value': 0.59703,
+      }),
+      dict({
+        'datetime': '2025-10-02T11:45:00+00:00',
+        'value': 0.60861,
+      }),
+      dict({
+        'datetime': '2025-10-02T12:00:00+00:00',
+        'value': 0.59924,
+      }),
+      dict({
+        'datetime': '2025-10-02T12:15:00+00:00',
+        'value': 0.64977,
+      }),
+      dict({
+        'datetime': '2025-10-02T12:30:00+00:00',
+        'value': 0.72822,
+      }),
+      dict({
+        'datetime': '2025-10-02T12:45:00+00:00',
+        'value': 0.80391,
+      }),
+      dict({
+        'datetime': '2025-10-02T13:00:00+00:00',
+        'value': 0.59438,
+      }),
+      dict({
+        'datetime': '2025-10-02T13:15:00+00:00',
+        'value': 0.73848,
+      }),
+      dict({
+        'datetime': '2025-10-02T13:30:00+00:00',
+        'value': 0.8735299999999999,
+      }),
+      dict({
+        'datetime': '2025-10-02T13:45:00+00:00',
+        'value': 0.9945700000000001,
+      }),
+      dict({
+        'datetime': '2025-10-02T14:00:00+00:00',
+        'value': 0.73352,
+      }),
+      dict({
+        'datetime': '2025-10-02T14:15:00+00:00',
+        'value': 0.8645900000000001,
+      }),
+      dict({
+        'datetime': '2025-10-02T14:30:00+00:00',
+        'value': 1.0320799999999999,
+      }),
+      dict({
+        'datetime': '2025-10-02T14:45:00+00:00',
+        'value': 1.15301,
+      }),
+      dict({
+        'datetime': '2025-10-02T15:00:00+00:00',
+        'value': 1.27118,
+      }),
+      dict({
+        'datetime': '2025-10-02T15:15:00+00:00',
+        'value': 1.37523,
+      }),
+      dict({
+        'datetime': '2025-10-02T15:30:00+00:00',
+        'value': 1.5448199999999999,
+      }),
+      dict({
+        'datetime': '2025-10-02T15:45:00+00:00',
+        'value': 2.41217,
+      }),
+      dict({
+        'datetime': '2025-10-02T16:00:00+00:00',
+        'value': 1.6776600000000002,
+      }),
+      dict({
+        'datetime': '2025-10-02T16:15:00+00:00',
+        'value': 2.01055,
+      }),
+      dict({
+        'datetime': '2025-10-02T16:30:00+00:00',
+        'value': 2.5243800000000003,
+      }),
+      dict({
+        'datetime': '2025-10-02T16:45:00+00:00',
+        'value': 3.28835,
+      }),
+      dict({
+        'datetime': '2025-10-02T17:00:00+00:00',
+        'value': 3.06569,
+      }),
+      dict({
+        'datetime': '2025-10-02T17:15:00+00:00',
+        'value': 2.8247199999999997,
+      }),
+      dict({
+        'datetime': '2025-10-02T17:30:00+00:00',
+        'value': 2.27966,
+      }),
+      dict({
+        'datetime': '2025-10-02T17:45:00+00:00',
+        'value': 1.7237799999999999,
+      }),
+      dict({
+        'datetime': '2025-10-02T18:00:00+00:00',
+        'value': 1.93508,
+      }),
+      dict({
+        'datetime': '2025-10-02T18:15:00+00:00',
+        'value': 1.56854,
+      }),
+      dict({
+        'datetime': '2025-10-02T18:30:00+00:00',
+        'value': 1.43051,
+      }),
+      dict({
+        'datetime': '2025-10-02T18:45:00+00:00',
+        'value': 1.37766,
+      }),
+      dict({
+        'datetime': '2025-10-02T19:00:00+00:00',
+        'value': 1.4084400000000001,
+      }),
+      dict({
+        'datetime': '2025-10-02T19:15:00+00:00',
+        'value': 1.32679,
+      }),
+      dict({
+        'datetime': '2025-10-02T19:30:00+00:00',
+        'value': 1.2109400000000001,
+      }),
+      dict({
+        'datetime': '2025-10-02T19:45:00+00:00',
+        'value': 1.29358,
+      }),
+      dict({
+        'datetime': '2025-10-02T20:00:00+00:00',
+        'value': 1.38571,
+      }),
+      dict({
+        'datetime': '2025-10-02T20:15:00+00:00',
+        'value': 1.34147,
+      }),
+      dict({
+        'datetime': '2025-10-02T20:30:00+00:00',
+        'value': 1.28498,
+      }),
+      dict({
+        'datetime': '2025-10-02T20:45:00+00:00',
+        'value': 1.07147,
+      }),
+      dict({
+        'datetime': '2025-10-02T21:00:00+00:00',
+        'value': 1.218,
+      }),
+      dict({
+        'datetime': '2025-10-02T21:15:00+00:00',
+        'value': 1.1122999999999998,
+      }),
+      dict({
+        'datetime': '2025-10-02T21:30:00+00:00',
+        'value': 0.87364,
+      }),
+      dict({
+        'datetime': '2025-10-02T21:45:00+00:00',
+        'value': 0.6469,
+      }),
+      dict({
+        'datetime': '2025-10-02T22:00:00+00:00',
+        'value': None,
+      }),
+    ]),
+    'provider': 'forecast.nord_pool_se3_electricity_prices',
+    'unit_of_measurement': 'SEK/kWh',
+  })
+# ---
+# name: test_forecast_provider[forecast.nord_pool_se3_electricity_prices-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('nordpool', 'SE3')]>,
+    'disabled_by': None,
+    'domain': 'forecast',
+    'entity_category': None,
+    'entity_id': 'forecast.nord_pool_se3_electricity_prices',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Electricity prices',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Electricity prices',
+    'platform': 'nordpool',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'electricity_prices',
+    'unique_id': 'SE3-electricity_prices',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_forecast_provider[forecast.nord_pool_se3_electricity_prices-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE3 Electricity prices',
+    }),
+    'context': <ANY>,
+    'entity_id': 'forecast.nord_pool_se3_electricity_prices',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
+# name: test_forecast_provider[forecast.nord_pool_se4_electricity_prices-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('nordpool', 'SE4')]>,
+    'disabled_by': None,
+    'domain': 'forecast',
+    'entity_category': None,
+    'entity_id': 'forecast.nord_pool_se4_electricity_prices',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Electricity prices',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Electricity prices',
+    'platform': 'nordpool',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'electricity_prices',
+    'unique_id': 'SE4-electricity_prices',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_forecast_provider[forecast.nord_pool_se4_electricity_prices-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Nord Pool SE4 Electricity prices',
+    }),
+    'context': <ANY>,
+    'entity_id': 'forecast.nord_pool_se4_electricity_prices',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
